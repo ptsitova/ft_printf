@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/11/05 16:07:44 by ptsitova      ########   odam.nl          #
+#    Updated: 2025/11/06 11:51:46 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -82,6 +82,6 @@ TEST_FILES = fmt_s.c fmt_xX.c main.c
 TESTS = $(addprefix tests/, $(TEST_FILES:.c=.c))
 
 test: $(NAME)
-	$(CC) $(CFLAGS) $(TESTS) $(LIBS) -g3 -fsanitize=address tests/tests.h
+	$(CC) $(CFLAGS) $(TESTS) $(LIBS) -g3 -fsanitize=address
 
 .PHONY: clean fclean re all
