@@ -6,14 +6,14 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/14 11:44:39 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/30 09:41:01 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/06 20:30:46 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
-#define LIBFT_H
-
-#include <stddef.h>
+# define LIBFT_H
+//. CHECK if this is most recent vogsphere libft version!!
+# include <stddef.h>
 
 typedef struct s_list
 {

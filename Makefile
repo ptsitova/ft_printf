@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/11/06 11:51:46 by ptsitova      ########   odam.nl          #
+#    Updated: 2025/11/06 21:05:34 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,9 +25,9 @@ LIBFT = libft/libft.a
 #            !!! so the actual library name of `libft.a` is `ft`
 # -L[path] = the search path for where the compiler can search for libraries
 # -I[path] = the search path for where the compiler can search for header files
-LIBS = libftprintf.h -I. -lftprintf -L.
+LIBS = -I. -lftprintf -L.
 
-SRC = ft_printf.c
+SRC = ft_printf.c write_character.c write_string.c write_number.c
 
 # creates a list named OBJ with the same content as SRC, but changes .c to .o
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
@@ -37,7 +37,7 @@ DEPS = $(OBJ:.o=.d)
 all: $(NAME)
 
 $(LIBFT):
-	make -C /libft
+	make -C ./libft
 
 # -include = Include all .d files (silently ignore if they don't exist yet)
 # include the contents of the dependency files created in the step below into this Makefile
@@ -61,7 +61,8 @@ objects/:
 # -c = suppress message that archive was created
 # -s = create symbol table. It is sort of a table of contents for easier lookup where things are
 # -v = verbose version of an operation, display additional information, such as filenames processed
-$(NAME) : $(LIBFT) $(OBJ)
+$(NAME) : $(OBJ) | $(LIBFT)
+	cp libft/libft.a libftprintf.a
 	ar -rcsv $@ $^
 
 clean:
@@ -69,19 +70,23 @@ clean:
 	$(RM) $(DEPS)
 	$(RM) -r objects/
 	$(RM) libftprintf.h.gch
+	make -C ./libft clean
 
 fclean: clean
 	$(RM) $(NAME)
+	make -C ./libft fclean
 
 re: fclean
 	$(MAKE) all
 
 ## tests
 # create a list of test files + a main.c
-TEST_FILES = fmt_s.c fmt_xX.c main.c
-TESTS = $(addprefix tests/, $(TEST_FILES:.c=.c))
+TEST_FILES = main.c
+# TESTS = $(addprefix tests/, $(TEST_FILES:.c=.c))
 
-test: $(NAME)
-	$(CC) $(CFLAGS) $(TESTS) $(LIBS) -g3 -fsanitize=address
+tests: $(NAME)
+	$(CC) $(CFLAGS) $(TEST_FILES) $(LIBS)
+# this works on linux: -g3 -fsanitize=address
+# on macos you need to start a terminal with rosetta to make that work
 
 .PHONY: clean fclean re all

@@ -6,12 +6,15 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 13:45:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/06 15:02:37 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/06 21:27:01 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libftprintf.h"
+#include <unistd.h>
 #include <stdio.h>
+
+int	figure_out_format_specifier(const char *format, va_list *args);
 
 int	ft_printf(const char *format, ...)
 {
@@ -27,14 +30,14 @@ int	ft_printf(const char *format, ...)
 	{
 		if (*format == '%')
 		{
-			write(1, format - count, count);
+			// write(1, format - count, count);
 			format++;
-			return_count = figure_out_format_specifier(format, args);
+			return_count = figure_out_format_specifier(format, &args);
 			if (return_count == -1)
 				return (-1);
 			count += return_count;
 		}
-		count++;
+		count++; // >>> this doesn't work for the 2nd word, i need 2 counts in order to count chars in a word and in a string(ongoing)
 		format++;
 	}
 	va_end(args);
@@ -48,31 +51,17 @@ int	ft_printf(const char *format, ...)
 // 	return strlen
 // }
 
-int	figure_out_format_specifier(const char *format, va_list args)
+int	figure_out_format_specifier(const char *format, va_list *args)
 {
 	if (*format == 'c')
-		return (write_character(va_arg(args, int)));
+		return (write_character(va_arg(*args, int)));
 	if (*format == '%')
 		return (write_character('%'));
 	if (*format == 's')
-		return (write_string(va_arg(args, char *)));
+		return (write_string(va_arg(*args, char *)));
 	if (*format == 'd' || *format == 'i')
-		return (write_number(va_arg(args, int)));
-	else
-		return (-1);
-}
-
-int	main(void)
-{
-	int	result;
-
-	// result = sum_all(4, 10, 1000000, 3, 11);
-	// printf("result: %i\n", result);
-	result = printf("Just text, %c, %d, %i, %c, %s\n", 'a', 3, 4, 'b', "string");
-	printf("printf count of characters   : [%i]", result);
-	result = ft_printf("Just text, %c, %d, %i, %c, %s\n", 'a', 3, 4, 'b', "string");
-	printf("ft_printf count of characters: [%i]", result);
-	return (0);
+		return (write_number(va_arg(*args, int)));
+	return (-1);
 }
 
 // printf stands for "print formatted"
