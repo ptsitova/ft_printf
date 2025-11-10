@@ -6,52 +6,61 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 13:45:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/06 21:27:01 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 15:19:14 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libftprintf.h"
 #include <unistd.h>
-#include <stdio.h>
 
-int	figure_out_format_specifier(const char *format, va_list *args);
+static int	figure_out_format_specifier(const char *format, va_list *args);
+
+static int	write_down_the_string(const char *s, int len, va_list *args, int count);
 
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		count;
-	int		return_count;
+	int		word_len;
 
 	if (!format)
 		return (-1);
 	count = 0;
+	word_len = 0;
 	va_start(args, format);
 	while (*format != '\0')
 	{
+		word_len++;
 		if (*format == '%')
 		{
-			// write(1, format - count, count);
+			count = write_down_the_string(format, word_len, &args, count);
+			if (count == -1)
+				return(-1);
+			word_len = 0;
 			format++;
-			return_count = figure_out_format_specifier(format, &args);
-			if (return_count == -1)
-				return (-1);
-			count += return_count;
 		}
-		count++; // >>> this doesn't work for the 2nd word, i need 2 counts in order to count chars in a word and in a string(ongoing)
 		format++;
 	}
+	write(1, format - word_len, word_len);
 	va_end(args);
+	return (count + word_len);
+}
+
+static int	write_down_the_string(const char *s, int len, va_list *args, int count)
+{
+	int		return_count;
+
+	write(1, s - len + 1, len - 1);
+	return_count = figure_out_format_specifier(s + 1, args);
+	if (return_count == -1)
+		{
+			return (-1);
+		}
+	count += return_count + len - 1;
 	return (count);
 }
-// if format specifier is invalid ft_printf should return -1
 
-// int writestring(char *)
-// {
-// 	putstr
-// 	return strlen
-// }
-
-int	figure_out_format_specifier(const char *format, va_list *args)
+static int	figure_out_format_specifier(const char *format, va_list *args)
 {
 	if (*format == 'c')
 		return (write_character(va_arg(*args, int)));
@@ -61,6 +70,10 @@ int	figure_out_format_specifier(const char *format, va_list *args)
 		return (write_string(va_arg(*args, char *)));
 	if (*format == 'd' || *format == 'i')
 		return (write_number(va_arg(*args, int)));
+	if (*format == 'p')
+		return (write_pointer(va_arg(*args, void *)));
+	else
+		return (write_character('%'), 1);
 	return (-1);
 }
 
@@ -77,6 +90,8 @@ int	figure_out_format_specifier(const char *format, va_list *args)
 // printf("%d", count);
 // return (count);
 // }
+
+// if format specifier is invalid ft_printf should return -1
 
 // STRUCTURE:
 // - function to extract va-args from the input

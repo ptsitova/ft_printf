@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/30 08:47:33 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/30 09:11:21 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 10:49:15 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	ft_lstiter(t_list *lst, void (*f)(void*))
 // 	t_list	*existing_list = ft_lstnew(ft_strdup("Hello"));
 // 	existing_list->next = ft_lstnew(ft_strdup("Hello 2"));
 // 	existing_list->next->next = ft_lstnew(ft_strdup("ABVhello"));
-	
+
 // 	ft_lstiter(existing_list, f);
 // 	while (existing_list)
 // 	{

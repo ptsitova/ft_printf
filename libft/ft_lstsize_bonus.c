@@ -6,18 +6,18 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/28 12:53:06 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/30 08:42:52 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 10:50:13 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdio.h>
 
-int ft_lstsize(t_list *lst)
+int	ft_lstsize(t_list *lst)
 {
 	int		i;
 	t_list	*current;
-	
+
 	if (lst == NULL)
 	{
 		return (0);

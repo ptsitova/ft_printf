@@ -6,10 +6,9 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/30 09:11:48 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/30 10:10:48 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 10:49:48 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "libft.h"
 #include <stdio.h>
@@ -20,7 +19,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void *))
 	t_list	*new_list;
 	t_list	*tmp;
 	void	*new_content;
-	
+
 	if (lst == NULL || f == NULL || del == NULL)
 		return (NULL);
 	new_list = NULL;
@@ -76,7 +75,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void *))
 // 	t_list	*existing_list = ft_lstnew(ft_strdup("Hello"));
 // 	existing_list->next = ft_lstnew(ft_strdup("Hello 2"));
 // 	existing_list->next->next = ft_lstnew(ft_strdup("ABVhello"));
-	
+
 // 	t_list *new_list = ft_lstmap(existing_list, f, del);
 // 	printf("Original list:\n");
 // 	for (t_list *tmp = existing_list; tmp; tmp = tmp->next)

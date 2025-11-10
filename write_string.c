@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 14:01:22 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/06 21:27:12 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 11:26:13 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,11 @@
 
 int	write_string(char *source)
 {
+	if (source == NULL)
+	{
+		ft_putstr_fd("(null)", 1);
+		return(6);
+	}
 	ft_putstr_fd(source, 1);
 	return (ft_strlen(source));
 }

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/29 21:29:27 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/30 08:38:35 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 10:48:47 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	ft_lstclear(t_list **lst, void (*del)(void*))
 {
 	t_list	*tmp;
-	
+
 	if (lst == NULL || *lst == NULL || del == NULL)
 	{
 		return ;

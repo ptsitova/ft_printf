@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/28 17:51:22 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/29 22:17:20 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 10:48:59 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	ft_lstdelone(t_list *lst, void (*del)(void*))
 
 // 	list->next = ft_strdup("Hello 2");
 // 	list->next->next = ft_strdup("ABV");
-	
+
 // 	ft_lstdelone(list->next, del);
 // 	return (0);
 // }
