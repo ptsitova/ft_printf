@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/10 10:46:43 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 15:21:55 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 19:02:58 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	tests_pointer_argument()
 {
 	int		result;
 	void	*string = ft_strdup("Hello world");
-	int		number = 27;
+	long	number = 27;
 	void 	*max_ptr = (void *)ULONG_MAX;
 
 	printf("***tests basic pointer argument***\n\n");
@@ -71,15 +71,15 @@ static void	tests_pointer_argument()
 	printf("count    : [%i]\n\n", result);
 	printf("-------------\n\n");
 	printf("***tests integer address passed as a pointer argument***\n\n");
-	result = printf("printf   : [%p]\n", &number);
+	result = printf("printf   : [%p]\n", (void *)number);
 	printf("count    : [%i]\n\n", result);
-	result = ft_printf("ft_printf: [%p]\n", &number);
+	result = ft_printf("ft_printf: [%p]\n", (void *)number);
 	printf("count    : [%i]\n\n", result);
 	printf("-------------\n\n");
 	printf("***tests ULONG_MAX value address passed as a pointer argument***\n\n");
-	result = printf("printf   : [%p]\n", &max_ptr);
+	result = printf("printf   : [%p]\n", max_ptr);
 	printf("count    : [%i]\n\n", result);
-	result = ft_printf("ft_printf: [%p]\n", &max_ptr);
+	result = ft_printf("ft_printf: [%p]\n", max_ptr);
 	printf("count    : [%i]\n\n", result);
 	free(string);
 }
@@ -89,6 +89,5 @@ int	main(void)
 	tests_basic_functionality();
 	tests_plain_text_in_the_beginning_and_end_of_the_string();
 	tests_pointer_argument();
-	
 	return (0);
 }

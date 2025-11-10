@@ -6,12 +6,13 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 13:45:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 15:19:14 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/10 18:57:15 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libftprintf.h"
 #include <unistd.h>
+#include <stdio.h>
 
 static int	figure_out_format_specifier(const char *format, va_list *args);
 
@@ -53,9 +54,9 @@ static int	write_down_the_string(const char *s, int len, va_list *args, int coun
 	write(1, s - len + 1, len - 1);
 	return_count = figure_out_format_specifier(s + 1, args);
 	if (return_count == -1)
-		{
-			return (-1);
-		}
+	{
+		return (-1);
+	}
 	count += return_count + len - 1;
 	return (count);
 }
@@ -63,7 +64,7 @@ static int	write_down_the_string(const char *s, int len, va_list *args, int coun
 static int	figure_out_format_specifier(const char *format, va_list *args)
 {
 	if (*format == 'c')
-		return (write_character(va_arg(*args, int)));
+		return (write_character((char)va_arg(*args, int)));
 	if (*format == '%')
 		return (write_character('%'));
 	if (*format == 's')
