@@ -6,33 +6,29 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 15:05:39 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 11:18:51 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/11 13:07:49 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
+#include "ft_printf.h"
 
-int	write_number(int source)
+int	write_number(int source, int base_len, int base_format)
 {
-	int		length;
-	long	x;	
+	long			tmp;
+	int				length;
+	unsigned long	nb;
 
-	ft_putnbr_fd(source, 1);
-	x = source;
-	length = 0;
-	if (x < 0)
+	if (source < 0)
 	{
-		x = x * (-1);
-		length++;
+		tmp = source;
+		nb = -tmp;
+		ft_putchar_fd('-', 1);
+		length = 1;
 	}
-	else if (x == 0)
+	else
 	{
-		return (1);
+		nb = source;
+		length = 0;
 	}
-	while (x > 0)
-	{
-		x = x / 10;
-		length++;
-	}
-	return (length);
+	return (length + ft_putnbr_base(nb, base_len, base_format));
 }

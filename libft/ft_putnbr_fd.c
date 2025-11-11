@@ -6,14 +6,14 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/24 14:01:00 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/24 14:19:04 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/11 09:16:46 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <unistd.h>
 
-void	when_nb_is_positive(long nb, int length, char *str)
+static void	when_nb_is_positive(long nb, int length, char *str)
 {
 	int		mod;
 	int		div;

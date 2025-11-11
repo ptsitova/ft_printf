@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/11/10 12:47:16 by ptsitova      ########   odam.nl          #
+#    Updated: 2025/11/11 13:06:39 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,8 @@ LIBFT = libft/libft.a
 # -I[path] = the search path for where the compiler can search for header files
 LIBS = -I. -lftprintf -L.
 
-SRC = ft_printf.c write_character.c write_string.c write_number.c write_pointer.c
+SRC = ft_printf.c write_character.c write_string.c write_number.c write_pointer.c \
+ft_putnbr_base.c write_unsigned_integer.c
 
 # creates a list named OBJ with the same content as SRC, but changes .c to .o
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
@@ -69,7 +70,6 @@ clean:
 	$(RM) $(OBJ)
 	$(RM) $(DEPS)
 	$(RM) -r objects/
-	$(RM) libftprintf.h.gch
 	make -C ./libft clean
 
 fclean: clean

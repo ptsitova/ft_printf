@@ -6,17 +6,50 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 13:45:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 18:57:15 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/11 13:07:21 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
+#include "ft_printf.h"
 #include <unistd.h>
 #include <stdio.h>
 
-static int	figure_out_format_specifier(const char *format, va_list *args);
+static int	figure_out_format_specifier(const char *format, va_list *args)
+{
+	if (*format == 'c')
+		return (write_character((char)va_arg(*args, int)));
+	if (*format == '%')
+		return (write_character('%'));
+	if (*format == 's')
+		return (write_string(va_arg(*args, char *)));
+	if (*format == 'd' || *format == 'i')
+		return (write_number(va_arg(*args, int), 10, 0));
+	if (*format == 'p')
+		return (write_pointer(va_arg(*args, void *), 16, 0));
+	if (*format == 'u')
+		return (write_unsigned_integer(va_arg(*args, unsigned int), 10, 0));
+	if (*format == 'x')
+		return (write_unsigned_integer(va_arg(*args, unsigned int), 16, 0));
+	if (*format == 'X')
+		return (write_unsigned_integer(va_arg(*args, unsigned int), 16, 1));
+	else
+		return (write_character('%'), 1);
+	return (-1);
+}
 
-static int	write_down_the_string(const char *s, int len, va_list *args, int count);
+static int	write_down_string(const char *s, int len, va_list *args, int count)
+{
+	int		return_count;
+
+	write(1, s - len + 1, len - 1);
+	return_count = figure_out_format_specifier(s + 1, args);
+	if (return_count == -1)
+	{
+		return (-1);
+	}
+	count += return_count + len - 1;
+	return (count);
+}
 
 int	ft_printf(const char *format, ...)
 {
@@ -34,9 +67,9 @@ int	ft_printf(const char *format, ...)
 		word_len++;
 		if (*format == '%')
 		{
-			count = write_down_the_string(format, word_len, &args, count);
+			count = write_down_string(format, word_len, &args, count);
 			if (count == -1)
-				return(-1);
+				return (-1);
 			word_len = 0;
 			format++;
 		}
@@ -45,37 +78,6 @@ int	ft_printf(const char *format, ...)
 	write(1, format - word_len, word_len);
 	va_end(args);
 	return (count + word_len);
-}
-
-static int	write_down_the_string(const char *s, int len, va_list *args, int count)
-{
-	int		return_count;
-
-	write(1, s - len + 1, len - 1);
-	return_count = figure_out_format_specifier(s + 1, args);
-	if (return_count == -1)
-	{
-		return (-1);
-	}
-	count += return_count + len - 1;
-	return (count);
-}
-
-static int	figure_out_format_specifier(const char *format, va_list *args)
-{
-	if (*format == 'c')
-		return (write_character((char)va_arg(*args, int)));
-	if (*format == '%')
-		return (write_character('%'));
-	if (*format == 's')
-		return (write_string(va_arg(*args, char *)));
-	if (*format == 'd' || *format == 'i')
-		return (write_number(va_arg(*args, int)));
-	if (*format == 'p')
-		return (write_pointer(va_arg(*args, void *)));
-	else
-		return (write_character('%'), 1);
-	return (-1);
 }
 
 // printf stands for "print formatted"
