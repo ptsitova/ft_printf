@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/11/11 14:16:59 by ptsitova      ########   odam.nl          #
+#    Updated: 2025/11/12 17:11:23 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,7 +62,7 @@ objects/:
 # -c = suppress message that archive was created
 # -s = create symbol table. It is sort of a table of contents for easier lookup where things are
 # -v = verbose version of an operation, display additional information, such as filenames processed
-$(NAME) : $(OBJ) | $(LIBFT)
+$(NAME): $(OBJ) | $(LIBFT)
 	cp $(LIBFT) $(NAME)
 	ar -rcsv $@ $^
 

@@ -6,13 +6,17 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/06 13:45:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/11 13:07:21 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/12 21:00:24 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <unistd.h>
-#include <stdio.h>
+
+#define BASE_10 10
+#define BASE_16 16
+#define FORMAT_LOWERCASE 0
+#define FORMAT_UPPERCASE 1
 
 static int	figure_out_format_specifier(const char *format, va_list *args)
 {
@@ -23,18 +27,22 @@ static int	figure_out_format_specifier(const char *format, va_list *args)
 	if (*format == 's')
 		return (write_string(va_arg(*args, char *)));
 	if (*format == 'd' || *format == 'i')
-		return (write_number(va_arg(*args, int), 10, 0));
+		return (write_number(va_arg(*args, int), BASE_10, FORMAT_LOWERCASE));
 	if (*format == 'p')
-		return (write_pointer(va_arg(*args, void *), 16, 0));
+		return (write_pointer(va_arg(*args, void *), BASE_16, FORMAT_LOWERCASE));
 	if (*format == 'u')
-		return (write_unsigned_integer(va_arg(*args, unsigned int), 10, 0));
+		return (write_unsigned_integer(
+			va_arg(*args, unsigned int), BASE_10, FORMAT_LOWERCASE
+		));
 	if (*format == 'x')
-		return (write_unsigned_integer(va_arg(*args, unsigned int), 16, 0));
+		return (write_unsigned_integer(
+			va_arg(*args, unsigned int), BASE_16, FORMAT_LOWERCASE
+		));
 	if (*format == 'X')
-		return (write_unsigned_integer(va_arg(*args, unsigned int), 16, 1));
-	else
-		return (write_character('%'), 1);
-	return (-1);
+		return (write_unsigned_integer(
+			va_arg(*args, unsigned int), BASE_16, FORMAT_UPPERCASE
+		));
+	return (write_character('%'), 1);
 }
 
 static int	write_down_string(const char *s, int len, va_list *args, int count)
@@ -43,14 +51,9 @@ static int	write_down_string(const char *s, int len, va_list *args, int count)
 
 	write(1, s - len + 1, len - 1);
 	return_count = figure_out_format_specifier(s + 1, args);
-	if (return_count == -1)
-	{
-		return (-1);
-	}
 	count += return_count + len - 1;
 	return (count);
 }
-
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
@@ -68,8 +71,6 @@ int	ft_printf(const char *format, ...)
 		if (*format == '%')
 		{
 			count = write_down_string(format, word_len, &args, count);
-			if (count == -1)
-				return (-1);
 			word_len = 0;
 			format++;
 		}

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/10 10:44:51 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/11 13:05:10 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/12 21:11:05 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@
 int	ft_printf(const char *format, ...);
 int	write_character(char source);
 int	write_string(char *source);
-int	write_number(int source, int base_len, int base_format);
-int	write_pointer(void *source, int base_len, int base_format);
-int	ft_putnbr_base(unsigned long nb, int base_len, int base_format);
-int	write_unsigned_integer(unsigned int source, int base_len, int base_format);
+int	write_number(int source, int base, int base_format);
+int	write_pointer(void *source, int base, int base_format);
+int	ft_putnbr_base(unsigned long nb, int base, int base_format);
+int	write_unsigned_integer(unsigned int source, int base, int base_format);
 
 #endif

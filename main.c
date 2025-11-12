@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/10 10:46:43 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/11 13:07:39 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/12 21:22:02 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,6 +122,13 @@ static void	tests_unsigned_hexadecimal_argument()
 
 int	main(void)
 {
+
+	// ft_printf("ft_printf without newline");
+	// write(1, "write with newline\n", 19);
+	
+	// printf("printf without newline");
+	// write(1, "write with newline\n", 19);
+
 	tests_basic_functionality();
 	tests_plain_text_in_the_beginning_and_end_of_the_string();
 	tests_pointer_argument();

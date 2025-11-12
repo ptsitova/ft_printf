@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/11/11 09:39:24 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/11 13:00:16 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/12 21:08:18 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,13 @@ static char	*ft_strupcase(char *str)
 	i = 0;
 	while (str[i] != 0)
 	{
-		if (str[i] >= 'a' && str[i] <= 'z')
-		{
-			str[i] = str[i] - 32;
-		}
+		str[i] = ft_toupper(str[i]);
 		i++;
 	}
 	return (str);
 }
 
-static int	write_down(unsigned long nb, int base_len, int base_format, int len)
+static int	write_down(unsigned long nb, int base, int base_format, int len)
 {
 	int		mod;
 	int		i;
@@ -45,8 +42,8 @@ static int	write_down(unsigned long nb, int base_len, int base_format, int len)
 	i = len;
 	while (nb > 0)
 	{
-		mod = nb % base_len;
-		nb /= base_len;
+		mod = nb % base;
+		nb /= base;
 		str[i - 1] = BASE_STRING[mod];
 		i--;
 	}
@@ -58,12 +55,12 @@ static int	write_down(unsigned long nb, int base_len, int base_format, int len)
 	return (len);
 }
 
-int	ft_putnbr_base(unsigned long nb, int base_len, int base_format)
+int	ft_putnbr_base(unsigned long nb, int base, int base_format)
 {
 	int				len;
 	unsigned long	x;	
 
-	if (base_len < 2)
+	if (base < 2)
 	{
 		return (0);
 	}
@@ -71,8 +68,8 @@ int	ft_putnbr_base(unsigned long nb, int base_len, int base_format)
 	len = 0;
 	while (x > 0)
 	{
-		x = x / base_len;
+		x = x / base;
 		len++;
 	}
-	return (write_down(nb, base_len, base_format, len));
+	return (write_down(nb, base, base_format, len));
 }
