@@ -6,13 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/30 09:11:48 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 10:49:48 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:43:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void *))
 {
@@ -42,50 +40,3 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void *))
 	}
 	return (new_list);
 }
-
-// void del(void *content)
-// {
-// 	free(content);
-// }
-
-// void	*f(void *content)
-// {
-// 	int		i;
-// 	char 	*str = (char *)content;
-// 	char	*new_str = ft_strdup(str);
-
-// 	i = 0;
-// 	if (new_str == NULL)
-// 	{
-// 		return (NULL);
-// 	}
-// 	while (new_str[i])
-// 	{
-// 		if (new_str[i] == 'l')
-// 		{
-// 			new_str[i] = '1';
-// 		}
-// 		i++;
-// 	}
-// 	return (new_str);
-// }
-
-// int	main(void)
-// {
-// 	t_list	*existing_list = ft_lstnew(ft_strdup("Hello"));
-// 	existing_list->next = ft_lstnew(ft_strdup("Hello 2"));
-// 	existing_list->next->next = ft_lstnew(ft_strdup("ABVhello"));
-
-// 	t_list *new_list = ft_lstmap(existing_list, f, del);
-// 	printf("Original list:\n");
-// 	for (t_list *tmp = existing_list; tmp; tmp = tmp->next)
-// 		printf("%s\n", (char *)tmp->content);
-
-// 	printf("\nMapped list:\n");
-// 	for (t_list *tmp = new_list; tmp; tmp = tmp->next)
-// 		printf("%s\n", (char *)tmp->content);
-
-// 	ft_lstclear(&existing_list, del);
-// 	ft_lstclear(&new_list, del);
-// 	return (0);
-// }

@@ -6,12 +6,12 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/06 16:48:27 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/13 12:09:05 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/13 08:55:04 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isalpha(int c)
 {
-	return ((c >= 65 && c <= 90)
-		|| (c >= 97 && c <= 122));
+	return ((c >= 'A' && c <= 'Z')
+		|| (c >= 'a' && c <= 'z'));
 }

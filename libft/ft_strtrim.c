@@ -6,13 +6,12 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/23 09:01:29 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/23 09:01:35 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:24:04 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdlib.h>
-#include <stdio.h>
 
 char	*ft_strtrim(char const *s1, char const *set)
 {

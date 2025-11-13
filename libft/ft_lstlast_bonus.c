@@ -6,16 +6,15 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/28 16:08:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 10:49:25 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:45:03 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
 t_list	*ft_lstlast(t_list *lst)
 {
-	int		i;
+	int	i;
 
 	if (lst == NULL)
 	{
@@ -28,16 +27,3 @@ t_list	*ft_lstlast(t_list *lst)
 	}
 	return (lst);
 }
-
-// int	main(void)
-// {
-// 	t_list	*list = ft_lstnew(ft_strdup("Hello"));
-// 	t_list	*last_node;
-
-// 	list->next = ft_lstnew("Hello 2");
-// 	list->next->next = ft_lstnew("ABV");
-
-// 	last_node = ft_lstlast(list);
-// 	printf("Content of the last node: [%s]\n", (char *)last_node->content);
-// 	return (0);
-// }

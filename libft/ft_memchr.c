@@ -6,11 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/20 12:03:12 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/27 17:21:54 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:26:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include <stddef.h>
 
 void	*ft_memchr(const void *s, int c, size_t n)
 {

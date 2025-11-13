@@ -6,11 +6,10 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/23 15:15:42 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/28 11:29:33 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 12:08:21 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include <stdlib.h>
 
 static int	get_the_length(long n)
@@ -43,14 +42,14 @@ char	*ft_itoa(int n)
 
 	x = n;
 	length = get_the_length(x);
-	result = malloc(sizeof(result) * (length + 1));
+	result = malloc(sizeof(char) * (length + 1));
 	if (result == NULL)
 		return (NULL);
 	if (x == 0)
 		result[0] = '0';
 	if (x < 0)
 	{
-		x = x * (-1);
+		x = -x;
 		result[0] = '-';
 	}
 	result[length] = '\0';

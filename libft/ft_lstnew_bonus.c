@@ -6,12 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/27 14:11:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/28 16:29:57 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:22:23 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 t_list	*ft_lstnew(void *content)
@@ -27,13 +26,3 @@ t_list	*ft_lstnew(void *content)
 	node->next = NULL;
 	return (node);
 }
-
-// int	main(void)
-// {
-// 	char	*src = ft_strdup("Hello");
-// 	t_list	*result;
-
-// 	result = ft_lstnew(src);
-// 	printf("result content: [%s]\n", (char *)result->content);
-// 	return (0);
-// }

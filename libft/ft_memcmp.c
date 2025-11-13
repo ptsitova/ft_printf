@@ -6,11 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/20 12:47:02 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/28 11:27:29 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:26:41 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include <stddef.h>
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {

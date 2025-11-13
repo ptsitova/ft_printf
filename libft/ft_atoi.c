@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/20 15:39:24 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/28 10:09:27 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/13 09:02:41 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	ft_atoi(const char *nptr)
 
 	sign = 1;
 	i = ft_skipspace(nptr);
-	if (nptr[i] == '-' && (nptr[i + 1] >= '0' && nptr[i + 1] <= '9'))
+	if (nptr[i] == '-' && (ft_isdigit(nptr[i + 1])))
 	{
 		sign = -1;
 		i++;
@@ -43,9 +43,9 @@ int	ft_atoi(const char *nptr)
 		i++;
 	}
 	number = 0;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
+	while (ft_isdigit(nptr[i]))
 	{
-		number = number * 10 + (nptr[i] - 48);
+		number = number * 10 + (nptr[i] - '0');
 		i++;
 	}
 	return (number * sign);

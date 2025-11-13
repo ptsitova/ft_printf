@@ -6,11 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/06 17:19:34 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/13 12:27:41 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/13 08:54:40 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isdigit(int c)
 {
-	return (c >= 48 && c <= 57);
+	return (c >= '0' && c <= '9');
 }

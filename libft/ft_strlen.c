@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/07 09:54:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/15 18:03:14 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/13 08:50:45 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 size_t	ft_strlen(const char *s)
 {
-	int	l;
+	int	length;
 
-	l = 0;
-	while (s[l] != 0)
+	length = 0;
+	while (s[length] != 0)
 	{
-		l++;
+		length++;
 	}
-	return (l);
+	return (length);
 }

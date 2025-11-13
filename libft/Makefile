@@ -6,20 +6,14 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/11/12 17:11:34 by ptsitova      ########   odam.nl          #
+#    Updated: 2025/11/13 08:41:45 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
-
-# $@	- target name
-# $?	- all prerequisites newer than the target
-# $^	- all prerequisites
-# $<	- first prerequisite
 
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
 RM = rm -f
 NAME = libft.a
-
 # -l[name] = link the library called [name]
 #            !!! the `lib` and `.a` parts are assumed by the linker
 #            !!! so the actual library name of `libft.a` is `ft`
@@ -71,7 +65,6 @@ objects/:
 # -s = create symbol table. It is sort of a table of contents for easier lookup where things are
 # -v = verbose version of an operation, display additional information, such as filenames processed
 $(NAME): $(OBJ)
-	echo "NAME target"
 	ar -rcsv $@ $^
 
 bonus: $(OBJ_B) | $(NAME)
@@ -105,3 +98,8 @@ test: $(NAME)
 	$(CC) $(CFLAGS) $(TEST_FILES) $(LIBS)
 
 .PHONY: clean fclean re all
+
+# $@	- target name
+# $?	- all prerequisites newer than the target
+# $^	- all prerequisites
+# $<	- first prerequisite

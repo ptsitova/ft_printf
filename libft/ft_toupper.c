@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/14 14:00:01 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/20 09:06:32 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/13 09:24:05 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@ int	ft_toupper(int c)
 {
 	if (c >= 'a' && c <= 'z')
 	{
-		c = c - 32;
+		c = c - 'a' + 'A';
 	}
 	return (c);
 }

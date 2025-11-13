@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/20 17:22:26 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/27 10:46:25 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/11/03 08:09:09 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,14 @@
 char	*ft_strdup(const char *s)
 {
 	char			*mem;
-	const size_t	l = ft_strlen(s);
+	const size_t	len = ft_strlen(s);
 
-	mem = malloc(l + 1);
+	mem = malloc(len + 1);
 	if (mem == NULL)
 	{
 		return (NULL);
 	}
-	ft_memcpy(mem, s, l);
-	mem[l] = '\0';
+	ft_memcpy(mem, s, len);
+	mem[len] = '\0';
 	return (mem);
 }

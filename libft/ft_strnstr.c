@@ -6,12 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/20 13:09:36 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/10/21 18:20:47 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:38:29 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <stdio.h>
+#include <stddef.h>
 
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/10/29 21:29:27 by ptsitova      #+#    #+#                 */
-/*   Updated: 2025/11/10 10:48:47 by ptsitova      ########   odam.nl         */
+/*   Updated: 2025/10/30 10:44:49 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,18 +31,3 @@ void	ft_lstclear(t_list **lst, void (*del)(void*))
 	}
 	*lst = NULL;
 }
-
-// void del(void *content)
-// {
-// 	free(content);
-// }
-
-// int	main(void)
-// {
-// 	t_list	*existing_list = ft_lstnew(ft_strdup("Hello"));
-
-// 	existing_list->next = ft_strdup("Hello 2");
-// 	existing_list->next->next = ft_strdup("ABV");
-// 	ft_lstclear(&existing_list, del);
-// 	return (0);
-// }
